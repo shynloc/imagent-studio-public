@@ -1,0 +1,467 @@
+.optimization-dialog {
+  align-items: center;
+  background: rgb(20 18 16 / 84%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: clamp(0.65rem, 3vw, 2rem);
+  position: fixed;
+  z-index: 120;
+}
+
+.optimization-dialog__panel {
+  background: var(--color-paper);
+  border: 2px solid var(--color-border);
+  box-shadow: 9px 11px 0 rgb(0 0 0 / 60%);
+  display: grid;
+  gap: var(--space-5);
+  max-height: calc(100dvh - 1.3rem);
+  max-width: 70rem;
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  width: 100%;
+}
+
+.optimization-dialog__header {
+  align-items: start;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+
+.optimization-dialog__header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1;
+  margin: var(--space-2) 0 0;
+}
+
+.optimization-dialog__header p,
+.optimization-dialog__loading p,
+.optimization-dialog__error p {
+  color: var(--color-ink-muted);
+  margin: var(--space-2) 0 0;
+}
+
+.optimization-dialog__header > button {
+  align-items: center;
+  background: var(--color-paper-strong);
+  border: 2px solid var(--color-border);
+  cursor: pointer;
+  display: flex;
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  height: 2.7rem;
+  justify-content: center;
+  width: 2.7rem;
+}
+
+.optimization-dialog__loading {
+  align-items: center;
+  background: var(--color-paper-strong);
+  border: 2px dashed var(--color-border);
+  display: flex;
+  gap: var(--space-4);
+  min-height: 9rem;
+  padding: var(--space-5);
+}
+
+.optimization-dialog__spinner {
+  animation: optimization-spin 0.9s steps(8) infinite;
+  border: 4px solid rgb(25 24 22 / 18%);
+  border-top-color: var(--color-stamp);
+  border-radius: 50%;
+  flex: 0 0 auto;
+  height: 2.6rem;
+  width: 2.6rem;
+}
+
+.optimization-dialog__error,
+.optimization-dialog__stale {
+  background: color-mix(in srgb, var(--color-danger) 8%, var(--color-paper));
+  border-left: 4px solid var(--color-danger);
+  color: var(--color-danger);
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.optimization-dialog__meta {
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.optimization-dialog__structure {
+  background: color-mix(in srgb, var(--color-board) 48%, var(--color-paper));
+  border: 1.5px solid var(--color-border);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.optimization-dialog__structure > header {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.optimization-dialog__structure h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  font-weight: 600;
+  margin: var(--space-2) 0 0;
+}
+
+.optimization-dialog__structure > header > button,
+.optimization-dialog__adjustment-actions button {
+  background: var(--color-paper-strong);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-weight: 850;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.optimization-dialog__labels,
+.optimization-dialog__modules > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.optimization-dialog__labels > span,
+.optimization-dialog__modules > div > span {
+  background: var(--color-paper-strong);
+  border: 1px solid rgb(41 39 34 / 36%);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  padding: 0.32rem 0.45rem;
+}
+
+.optimization-dialog__modules {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.optimization-dialog__modules > strong {
+  font-size: 0.78rem;
+}
+
+.optimization-dialog__modules > div > span {
+  border-color: var(--color-stamp);
+  color: var(--color-stamp-dark);
+}
+
+.optimization-dialog__warnings {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.optimization-dialog__warning {
+  background: var(--color-paper-strong);
+  border-left: 4px solid var(--color-success);
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+}
+
+.optimization-dialog__warning strong {
+  font-size: 0.75rem;
+}
+
+.optimization-dialog__warning span {
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+
+.optimization-dialog__warning--warning {
+  border-left-color: var(--color-stamp);
+}
+
+.optimization-dialog__warning--error,
+.optimization-dialog__warning--blocking {
+  background: color-mix(in srgb, var(--color-danger) 8%, var(--color-paper));
+  border-left-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.optimization-dialog__review-confirmation {
+  align-items: start;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-danger);
+  cursor: pointer;
+  display: flex;
+  font-weight: 850;
+  gap: 0.65rem;
+  line-height: 1.45;
+  padding: 0.75rem;
+}
+
+.optimization-dialog__review-confirmation input {
+  flex: 0 0 auto;
+  height: 1.15rem;
+  margin-top: 0.12rem;
+  width: 1.15rem;
+}
+
+.optimization-dialog__adjustment {
+  background: var(--color-paper);
+  border: 1px dashed var(--color-border);
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.optimization-dialog__adjustment fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.optimization-dialog__adjustment legend {
+  font-weight: 900;
+  padding: 0;
+}
+
+.optimization-dialog__adjustment fieldset > p {
+  color: var(--color-ink-muted);
+  font-size: 0.76rem;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.optimization-dialog__adjustment fieldset > div {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.optimization-dialog__adjustment label {
+  align-items: start;
+  background: var(--color-paper-strong);
+  border: 1px solid rgb(41 39 34 / 34%);
+  cursor: pointer;
+  display: flex;
+  gap: 0.55rem;
+  min-height: 3.7rem;
+  padding: 0.65rem;
+}
+
+.optimization-dialog__adjustment label:has(input:checked) {
+  border-color: var(--color-stamp);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--color-stamp) 55%, transparent);
+}
+
+.optimization-dialog__adjustment label input {
+  flex: 0 0 auto;
+  height: 1rem;
+  margin-top: 0.1rem;
+  width: 1rem;
+}
+
+.optimization-dialog__adjustment label span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.optimization-dialog__adjustment label small {
+  color: var(--color-ink-muted);
+  line-height: 1.35;
+}
+
+.optimization-dialog__adjustment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: flex-end;
+}
+
+.optimization-dialog__adjustment-actions button:first-child {
+  background: var(--color-label);
+  color: var(--color-label-text);
+}
+
+.optimization-dialog__adjustment-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.optimization-dialog__sections {
+  border-top: 1px solid rgb(41 39 34 / 26%);
+  padding-top: var(--space-3);
+}
+
+.optimization-dialog__facts {
+  border-top: 1px solid rgb(41 39 34 / 26%);
+  padding-top: var(--space-3);
+}
+
+.optimization-dialog__facts summary,
+.optimization-dialog__sections summary {
+  cursor: pointer;
+  font-weight: 850;
+}
+
+.optimization-dialog__facts ul {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.optimization-dialog__facts li {
+  align-items: start;
+  background: var(--color-paper-strong);
+  border-left: 3px solid var(--color-success);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  padding: 0.55rem 0.65rem;
+}
+
+.optimization-dialog__facts li[data-preserved="false"] {
+  border-left-color: var(--color-danger);
+}
+
+.optimization-dialog__facts li strong {
+  color: var(--color-ink-muted);
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.optimization-dialog__sections > div {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.optimization-dialog__sections section {
+  background: var(--color-paper-strong);
+  border: 1px solid rgb(41 39 34 / 32%);
+  min-width: 0;
+}
+
+.optimization-dialog__sections h4 {
+  background: var(--color-label);
+  color: var(--color-label-text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+}
+
+.optimization-dialog__sections pre {
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.optimization-dialog__comparison {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.optimization-dialog__comparison section {
+  border: 1.5px solid var(--color-border);
+  min-width: 0;
+}
+
+.optimization-dialog__comparison h3 {
+  background: var(--color-label);
+  color: var(--color-label-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  text-transform: uppercase;
+}
+
+.optimization-dialog__comparison pre {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  margin: 0;
+  max-height: 42vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: var(--space-4);
+  white-space: pre-wrap;
+}
+
+.optimization-dialog__actions {
+  align-items: center;
+  border-top: 1px solid rgb(25 24 22 / 20%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  padding-top: var(--space-4);
+}
+
+.optimization-dialog__actions > button:not(.primary-action) {
+  background: var(--color-paper-strong);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0.7rem 0.85rem;
+}
+
+.optimization-dialog__actions .primary-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@keyframes optimization-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 48rem) {
+  .optimization-dialog__comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 32rem) {
+  .optimization-dialog {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .optimization-dialog__panel {
+    border: 0;
+    max-height: 100dvh;
+    padding-bottom: 0;
+  }
+
+  .optimization-dialog__actions {
+    background: var(--color-paper);
+    bottom: 0;
+    margin-inline: -1rem;
+    padding: var(--space-3) 1rem calc(var(--space-3) + env(safe-area-inset-bottom));
+    position: sticky;
+    z-index: 2;
+  }
+
+  .optimization-dialog__actions .primary-action {
+    flex: 1;
+  }
+
+  .optimization-dialog__structure > header > button,
+  .optimization-dialog__adjustment-actions button {
+    width: 100%;
+  }
+}

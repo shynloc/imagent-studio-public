@@ -1,0 +1,22 @@
+Imagent Studio — Copyright and self-hosting permission
+
+Copyright (c) 2026 Imagent Studio contributors. All rights reserved,
+except as expressly provided below.
+
+For material covered by this notice, permission is granted to download,
+make the copies necessary to build and install, run a self-hosted instance
+on equipment you control, and make and restore private backups of that
+instance. You may configure the instance as described in the documentation.
+Keep this notice with your copies. No other rights are granted by this
+notice, including the right to redistribute or sublicense the software.
+
+This notice applies only to material for which the rights holders can grant
+these terms. It does not withdraw or restrict permissions previously
+granted under the MIT License. The portions derived from Prompt Notebook
+distributed under MIT retain their original copyright and permission notice
+in notices/legacy-MIT.txt. Third-party components and assets remain subject
+to their respective licenses and notices. Nothing here overrides rights
+provided by applicable law or by GitHub's terms for use of its service.
+
+THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, TO THE
+EXTENT PERMITTED BY APPLICABLE LAW.

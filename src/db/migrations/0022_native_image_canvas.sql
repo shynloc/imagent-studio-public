@@ -1,0 +1,2 @@
+ALTER TABLE "ai_generation_jobs" DROP CONSTRAINT "ai_generation_jobs_dimensions_check";--> statement-breakpoint
+ALTER TABLE "ai_generation_jobs" ADD CONSTRAINT "ai_generation_jobs_dimensions_check" CHECK ("ai_generation_jobs"."width" between 192 and 12288 and "ai_generation_jobs"."height" between 192 and 12288 and "ai_generation_jobs"."width" * "ai_generation_jobs"."height" <= 40000000);

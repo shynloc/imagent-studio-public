@@ -1,0 +1,1 @@
+ALTER TABLE "bento_entries" ADD COLUMN "style_prompt" text DEFAULT '' NOT NULL;

@@ -1,0 +1,29 @@
+.gallery-density.gallery-toolbar { gap: .4rem .7rem; min-height: 0; }
+.gallery-density small { color: var(--color-ink-muted); font-size: .75rem; }
+
+.prompt-grid[data-columns="3"] { --columns: 3; }
+.prompt-grid[data-columns="4"] { --columns: 4; }
+.prompt-grid[data-columns="5"] { --columns: 5; }
+.prompt-grid[data-columns="6"] { --columns: 6; }
+
+/* Cap the column count at the preference, but only fit as many 9rem cards
+   as the gallery itself can hold (accounting for sidebars and zoom). */
+.notebook-page .prompt-grid[data-columns] {
+  --gallery-gap: clamp(.5rem, 1vw, .9rem);
+  --column-width: calc((100% + var(--gallery-gap)) / var(--columns) - var(--gallery-gap) - .01px);
+  gap: var(--gallery-gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, var(--column-width))), 1fr));
+}
+.prompt-grid[data-columns] .prompt-card { container: gallery-card / inline-size; aspect-ratio: auto; grid-template-rows: auto 1fr; }
+.prompt-grid[data-columns] .prompt-card__visual { aspect-ratio: 1; width: 100%; }
+
+/* Keep all actions available; only the preview typography and whitespace
+   become more compact when an individual card actually gets narrow. */
+@container gallery-card (max-width: 14rem) {
+  .prompt-grid[data-columns] .prompt-card__content { aspect-ratio: auto; min-height: 0; }
+  .prompt-grid[data-columns] .prompt-card__copy { padding: .55rem .4rem; }
+  .prompt-grid[data-columns] .prompt-card h3 { font-size: 1rem; }
+  .prompt-grid[data-columns] .prompt-card p { font-size: .8125rem; margin: .35rem 0; -webkit-line-clamp: 3; }
+  .prompt-grid[data-columns] .prompt-card__actions { display: flex; flex-wrap: wrap; }
+  .prompt-grid[data-columns] .prompt-card__actions > :is(a, button) { flex: 1 0 30%; min-width: max-content; min-height: 2rem; padding: .2rem; }
+}
