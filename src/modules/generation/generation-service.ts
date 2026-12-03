@@ -88,7 +88,7 @@ export class GenerationService {
     this.media = dependencies.media ?? new PicbedGenerationMediaStore();
   }
 
-  async create(userId: string, rawInput: CreateGenerationInput) {
+  async create(userId: string, rawInput: CreateGenerationInput, channel?: { keyPrefix: string; dailyJobs: number }) {
     const { referenceImages = [], maskImage, ...fields } = rawInput;
     if (referenceImages.length > 4) throw new ApiError(422, "GENERATION_REFERENCE_LIMIT", "At most 4 reference images are allowed");
     const input = createGenerationSchema.parse(fields);
@@ -152,6 +152,13 @@ export class GenerationService {
           eq(aiGenerationJobs.idempotencyKey, input.idempotencyKey),
         )).limit(1);
         if (claimed) return claimed;
+        if (channel) {
+          // The user lock serializes quota checks with insertion; a replay costs no slot.
+          const [used] = await transaction.select({ n: sql<number>`count(*)::int` }).from(aiGenerationJobs).where(and(
+            eq(aiGenerationJobs.userId, userId), sql`starts_with(${aiGenerationJobs.idempotencyKey}, ${channel.keyPrefix})`,
+            sql`${aiGenerationJobs.createdAt} >= now() - interval '24 hours'`));
+          if (used.n >= channel.dailyJobs) throw new ApiError(429, "MCP_DAILY_LIMIT", "此 Agent 已达最近 24 小时的生图任务上限。");
+        }
         if (input.characterProfileId) {
           await transaction.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`character:${userId}:${input.characterProfileId}`}, 0))`);
           const [availableProfile] = await transaction.select({ id: characterProfiles.id }).from(characterProfiles).where(and(

@@ -4,6 +4,7 @@ export * from "./ai";
 export * from "./characters";
 export * from "./extension";
 export * from "./media";
+export * from "./mcp";
 export * from "./notes";
 export * from "./operations";
 export * from "./productivity";

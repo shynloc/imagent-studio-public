@@ -35,7 +35,7 @@ export async function listBento(owner: string, query: string, cursor: string | n
   const rows = await db.select({ id:e.id, noteId:e.noteId, source:e.source, title:titleExpr, collection:e.collection,
     image:sql<BentoImage | null>`${e.images}->0`, createdAt:e.createdAt })
     .from(e).leftJoin(n,noteJoin).where(and(visible(owner),
-      query ? sql`strpos(lower(${titleExpr} || ' ' || ${e.collection}),lower(${query})) > 0` : undefined,
+      query ? sql`strpos(lower(concat_ws(' ', ${titleExpr}, ${e.collection}, ${e.style}, ${e.interpretation}, ${e.creativePrompt}, ${e.stylePrompt}, ${e.memory}, ${n.prompt}, ${e.provenance}->>'prompt')),lower(${query})) > 0` : undefined,
       collection ? eq(e.collection,collection) : undefined,
       tag ? sql`(${e.aestheticTags} ? ${tag} or exists (select 1 from note_tags nt join tags t on t.id=nt.tag_id and t.user_id=nt.user_id where nt.note_id=${e.noteId} and nt.user_id=${owner} and t.name=${tag}))` : undefined,
       after ? sql`(${e.createdAt},${e.id}) < (${after[0]}::timestamptz,${after[1]}::uuid)` : undefined))

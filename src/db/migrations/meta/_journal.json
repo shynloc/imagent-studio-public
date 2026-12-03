@@ -162,6 +162,13 @@
       "when": 1796157239835,
       "tag": "0022_native_image_canvas",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796266416795,
+      "tag": "0023_mcp_connections",
+      "breakpoints": true
     }
   ]
 }

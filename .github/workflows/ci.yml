@@ -9,6 +9,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     services:
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
       postgres:
         image: postgres:16-alpine
         env:
@@ -27,6 +31,7 @@ jobs:
       BETTER_AUTH_SECRET: ci-only-secret-that-is-long-enough-for-tests
       DATABASE_URL: postgres://prompt_notebook:prompt_notebook@127.0.0.1:5432/prompt_notebook_test
       BENTO_QA_DB: "1"
+      REDIS_URL: redis://127.0.0.1:6379/1
       CREDENTIAL_ENCRYPTION_KEYS: ci:0000000000000000000000000000000000000000000000000000000000000000
       CREDENTIAL_ACTIVE_KEY_ID: ci
       LOCAL_MEDIA_ROOT: ${{ github.workspace }}/outputs/ci-media
